@@ -1,6 +1,25 @@
-import = random
+import random
 
 secret_number = random.randint(1, 50)
 print("I'm going to pick a number from 1 to 50. Guess it!")
-guess = int(input("Pick a number from 1 to 50: "))
-if=tries are more than 5 give hint
+
+attempts = 0
+
+while attempts < 5:
+    guess = int(input("Pick a number from 1 to 50: "))
+    attempts += 1
+
+    if guess == secret_number:
+        print("You guessed it! The number was", secret_number)
+        break
+    elif guess < secret_number:
+        print("Too low!")
+    else:
+        print("Too high!")
+
+    if attempts >= 5:
+        print("Out of tries! The secret number was", secret_number)
+        break
+
+    if attempts > 3:
+        print("Hint: the number is between", max(1, secret_number - 5), "and", min(50, secret_number + 5))
