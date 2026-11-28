@@ -1,0 +1,17 @@
+price_per_item = float(input("Enter the price per art item in dollars: "))
+items_bought = int(input("Enter the number of art items bought: "))
+
+rounded_total = round(price_per_item * items_bought, 2)
+amount_paid = float(input("Enter the amount paid by the customer: "))
+rounded_change = round(amount_paid - rounded_total, 2)
+
+closing_message = "Great choice! You picked many art supplies for your project." if items_bought >= 5 else "Thanks for shopping at the art supplies store!"
+
+print("\n===== ART SUPPLIES BILL =====")
+print("Price Per Item:", price_per_item)
+print("Items Bought:", items_bought)
+print("Total Cost:", rounded_total)
+print("Amount Paid:", amount_paid)
+print("Change Due:", rounded_change)
+print(closing_message)
+print("=============================")
